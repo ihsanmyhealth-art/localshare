@@ -1,0 +1,64 @@
+name: Build macOS App
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'macos/**'
+      - '.github/workflows/macos-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Swift Release Binary
+        run: |
+          cd macos
+          swift build -c release
+
+      - name: Package LocalShare.app Bundle
+        run: |
+          cd macos
+          APP_DIR="build/LocalShare.app"
+          rm -rf build
+          mkdir -p "$APP_DIR/Contents/MacOS"
+          mkdir -p "$APP_DIR/Contents/Resources"
+          cp ".build/release/LocalShareMac" "$APP_DIR/Contents/MacOS/LocalShareMac"
+          cat > "$APP_DIR/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>
+  <string>LocalShare</string>
+  <key>CFBundleDisplayName</key>
+  <string>LocalShare</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.localshare.macos</string>
+  <key>CFBundleVersion</key>
+  <string>1.0.0</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0.0</string>
+  <key>CFBundleExecutable</key>
+  <string>LocalShareMac</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+</dict>
+</plist>
+PLIST
+          ditto -c -k --sequesterRsrc --keepParent "$APP_DIR" "build/LocalShare-macOS.zip"
+
+      - name: Upload macOS App Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LocalShare-macOS-App
+          path: macos/build/LocalShare-macOS.zip
+          if-no-files-found: warn

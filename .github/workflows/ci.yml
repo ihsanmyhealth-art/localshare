@@ -1,0 +1,26 @@
+name: CI & Repository Checks
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required project files
+        run: |
+          test -f webapp/index.html
+          test -f webapp/styles.css
+          test -f webapp/app.js
+          test -f webapp/sw.js
+          test -f webapp/manifest.json
+          test -f macos/Package.swift
+          test -f android/build.gradle.kts
+          test -f android/app/build.gradle.kts
+          echo "All core LocalShare modules present."

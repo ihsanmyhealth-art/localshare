@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalShare — Vivo EasyShare-Inspired Transfer Suite</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1668ff" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M14.5 3L5.5 13.5H11.5L9.5 21L18.5 10.5H12.5L14.5 3Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">LocalShare</div>
+          <div class="brand-sub">EasyShare-Style Local & Cross-Platform Transfer</div>
+        </div>
+      </div>
+      <div class="platform-pills">
+        <span class="pill pill-live"><span class="dot"></span><span id="detectedOs">Detecting OS…</span></span>
+        <span class="pill" id="networkHint">LAN / Hotspot Ready</span>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="glass-card radar-stage">
+        <div class="radar-rings" aria-hidden="true">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <div class="radar-core">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <path d="M14.5 3L5.5 13.5H11.5L9.5 21L18.5 10.5H12.5L14.5 3Z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <h1 class="radar-title">Instant High-Speed Sharing</h1>
+        <p class="radar-desc">
+          Move photos, videos, documents, and folders across devices on your local Wi-Fi or hotspot without cloud limits.
+        </p>
+        <div class="action-row">
+          <button id="sendBtn" class="btn btn-primary" type="button">Send Files</button>
+          <button id="receiveBtn" class="btn btn-secondary" type="button">Receive Mode</button>
+        </div>
+        <input id="fileInput" type="file" multiple hidden />
+      </div>
+
+      <div class="glass-card">
+        <div class="panel-header">
+          <h2 class="panel-title">Quick Pair & Session Code</h2>
+          <button id="refreshCodeBtn" class="btn btn-soft" type="button">New PIN</button>
+        </div>
+        <div class="code-box">
+          <div>
+            <div class="brand-sub">Local Session PIN</div>
+            <div id="sessionPin" class="pin-code">8492</div>
+            <div id="localEndpoint" class="brand-sub" style="margin-top:4px;">Host: same Wi-Fi / hotspot</div>
+          </div>
+          <div class="qr-canvas-wrap">
+            <canvas id="qrCanvas" width="88" height="88" aria-label="Session QR Code"></canvas>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <input id="peerCodeInput" class="input" type="text" maxlength="8" placeholder="Enter peer PIN or host IP:port…" />
+          <button id="connectPeerBtn" class="btn btn-soft" type="button">Pair</button>
+        </div>
+        <div id="pairStatus" class="brand-sub">Ready to pair with Android, macOS, Windows, iOS, or Linux.</div>
+      </div>
+    </section>
+
+    <section class="glass-card" style="margin-bottom: 20px;">
+      <div class="panel-header">
+        <h2 class="panel-title">Transfer Queue & Received Items</h2>
+        <button id="clearQueueBtn" class="btn btn-soft" type="button">Clear Completed</button>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop files here to queue for sharing">
+        <div style="font-weight: 700; margin-bottom: 4px;">Drop files here or click to browse</div>
+        <div class="brand-sub">Supports photos, archives, APKs, PDFs, and multi-file batches</div>
+      </div>
+
+      <div id="queueList" class="queue-list"></div>
+    </section>
+
+    <section class="glass-card">
+      <div class="panel-header">
+        <h2 class="panel-title">All Platforms Supported</h2>
+        <span class="pill">GitHub Actions + GitHub Pages</span>
+      </div>
+      <div class="os-matrix">
+        <div class="os-tile">
+          <h4>Android</h4>
+          <p>Native APK built via GitHub Actions with hotspot & local server support.</p>
+        </div>
+        <div class="os-tile">
+          <h4>macOS</h4>
+          <p>Native Swift app built via GitHub Actions with Bonjour & transfer engine.</p>
+        </div>
+        <div class="os-tile">
+          <h4>Windows & Linux</h4>
+          <p>Instant browser & PWA access via GitHub Pages on any local network.</p>
+        </div>
+        <div class="os-tile">
+          <h4>iOS & iPadOS</h4>
+          <p>Safari & Add-to-Home-Screen PWA over Wi-Fi / hotspot with zero install friction.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
