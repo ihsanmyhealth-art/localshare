@@ -28,7 +28,12 @@ jobs:
 
       - name: Build Android APK
         run: |
-          cd android && chmod +x gradlew || true && ([ -f ./gradlew ] && ./gradlew assembleDebug --stacktrace || gradle assembleDebug --stacktrace)
+          cd android
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.9 --distribution-type bin
+          fi
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
